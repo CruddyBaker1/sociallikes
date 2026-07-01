@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кабинет — SocialLikes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="page page--dashboard">
+        <header class="site-header">
+            <div class="brand">
+                <div class="brand__logo" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <path d="M7 10L4 7L7 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M4 7H14C16.7614 7 19 9.23858 19 12V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M17 14L20 17L17 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M20 17H10C7.23858 17 5 14.7614 5 12V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="brand__text">
+                    <h1 class="brand__title">SocialLikes</h1>
+                    <p class="brand__tagline">обмен лайками · репостами · подписчиками · комментариями</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <div class="balance" title="Ваш баланс">
+                    <svg class="balance__icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span class="balance__amount" id="balanceAmount">0</span>
+                </div>
+
+                <button type="button" class="btn-buy" id="buyHeartsBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                    </svg>
+                    Купить сердечки
+                </button>
+
+                <button type="button" class="btn-logout" id="logoutBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M9 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M16 17L21 12L16 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Выйти
+                </button>
+            </div>
+        </header>
+
+        <nav class="main-tabs" aria-label="Разделы">
+            <button type="button" class="tab tab--active" data-tab="exchange" aria-current="page">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M7 10L4 7L7 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M4 7H14C16.7614 7 19 9.23858 19 12V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M17 14L20 17L17 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M20 17H10C7.23858 17 5 14.7614 5 12V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Обмен
+            </button>
+            <button type="button" class="tab" data-tab="my">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 17V22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M5 7.5C5 5.01472 7.01472 3 9.5 3H14.5C16.9853 3 19 5.01472 19 7.5C19 9.98528 16.9853 12 14.5 12H9.5C7.01472 12 5 14.0147 5 16.5V17H12" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                </svg>
+                Мои задания
+            </button>
+        </nav>
+
+        <section class="profile-card" id="profileCard" aria-label="Профиль"></section>
+
+        <main class="dash-main">
+            <div id="exchangeTab">
+                <section class="create-task" aria-labelledby="create-task-title">
+                    <div class="create-task__head">
+                        <h2 id="create-task-title" class="create-task__title">
+                            <span class="create-task__plus" aria-hidden="true">+</span>
+                            Создать своё задание
+                        </h2>
+                    </div>
+
+                    <form class="create-task__form" id="createTaskForm">
+                        <div class="create-task__row">
+                            <div class="field-select">
+                                <span class="field-select__icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                        <circle cx="9" cy="7" r="3.5" stroke="currentColor" stroke-width="1.75"/>
+                                        <circle cx="17" cy="9" r="2.5" stroke="currentColor" stroke-width="1.75"/>
+                                        <path d="M3 20C3 16.6863 5.68629 14 9 14C11.2 14 13.1 15.1 14.2 16.8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                                        <path d="M14 20C14 17.7909 15.7909 16 18 16C19.5 16 20.8 16.7 21.6 17.8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                                    </svg>
+                                </span>
+                                <select class="field-select__control" name="task_type" id="taskType">
+                                    <option value="sub">Подписка/друг (3.5 ❤)</option>
+                                    <option value="like">Лайк (1 ❤)</option>
+                                    <option value="repost">Репост (2.5 ❤)</option>
+                                    <option value="group">Участник группы (4.5 ❤)</option>
+                                    <option value="comment">Комментарий (2.5 ❤)</option>
+                                </select>
+                                <svg class="field-select__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+
+                            <div class="field-input field-input--qty">
+                                <input
+                                    class="field-input__control"
+                                    type="number"
+                                    name="quantity"
+                                    id="taskQuantity"
+                                    min="1"
+                                    value="1"
+                                    inputmode="numeric"
+                                    aria-label="Количество"
+                                    placeholder="Кол-во"
+                                >
+                            </div>
+
+                            <div class="field-input">
+                                <input
+                                    class="field-input__control"
+                                    type="text"
+                                    name="url"
+                                    id="taskUrl"
+                                    placeholder="Ссылка на пост/страницу/"
+                                >
+                            </div>
+                        </div>
+
+                        <p class="create-task__cost" id="taskCostHint" aria-live="polite"></p>
+
+                        <div class="comment-fields hidden" id="commentField">
+                            <div class="comment-tone" role="radiogroup" aria-label="Тип комментария">
+                                <label class="comment-tone__option">
+                                    <input type="radio" name="comment_tone" value="positive" checked>
+                                    <span class="comment-tone__label">Положительные комментарии</span>
+                                </label>
+                                <label class="comment-tone__option">
+                                    <input type="radio" name="comment_tone" value="negative">
+                                    <span class="comment-tone__label">Негативные комментарии</span>
+                                </label>
+                            </div>
+                            <div class="comment-copy">
+                                <textarea
+                                    class="comment-copy__input field-input__control"
+                                    name="comment"
+                                    id="taskComment"
+                                    rows="3"
+                                    placeholder="Текст комментария для копирования"
+                                ></textarea>
+                                <button type="button" class="comment-copy__btn" id="previewCopyBtn" title="Скопировать текст">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2"/>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                    Копировать
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-publish">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M3 11L21 3L13 21L11 13L3 11Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                                <path d="M11 13L16 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            Опубликовать задание
+                        </button>
+                    </form>
+                </section>
+
+                <section class="king-section" id="kingBlock" aria-label="Царь горы"></section>
+
+                <section class="exchange-section" aria-label="Обмен заданиями">
+                    <div class="exchange-grid" id="exchangeGrid"></div>
+                </section>
+            </div>
+
+            <div id="myTab" class="hidden">
+                <section class="my-tasks" aria-label="Мои задания">
+                    <div id="myTasksList"></div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="footer footer--dash">
+            <a href="#support" class="footer__link">support</a>
+            <p class="footer__copy">&copy; 2026 SocialLikes</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+    <script>SocialLikes.initDashboard();</script>
+</body>
+</html>

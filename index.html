@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialLikes — обмен лайками, репостами и подписчиками ВКонтакте</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="page">
+        <header class="header">
+            <a href="/" class="logo">
+                <span class="logo__icon" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <rect width="28" height="28" rx="8" fill="currentColor"/>
+                        <path d="M8 14.5C8 11.46 10.46 9 13.5 9h1C17.54 9 20 11.46 20 14.5S17.54 20 14.5 20h-1C10.46 20 8 17.54 8 14.5Z" fill="white"/>
+                        <circle cx="14" cy="14.5" r="2.5" fill="currentColor"/>
+                    </svg>
+                </span>
+                <span class="logo__text">Social<span class="logo__accent">Likes</span></span>
+            </a>
+            <nav class="header__nav">
+                <a href="#features" class="header__link">Услуги</a>
+                <a href="#about" class="header__link">О сервисе</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="hero__content">
+                    <div class="hero__badge">Бесплатно · Безопасно · Быстро</div>
+                    <h1 class="hero__title">
+                        Накрутка лайков, репостов и&nbsp;подписчиков <span class="hero__vk">ВКонтакте</span>
+                    </h1>
+                    <p class="hero__subtitle">
+                        Обменивайтесь активностью с реальными пользователями. Введите ссылку на страницу — и начните получать лайки уже сегодня.
+                    </p>
+                    <ul class="hero__stats">
+                        <li>
+                            <strong>50K+</strong>
+                            <span>пользователей</span>
+                        </li>
+                        <li>
+                            <strong>2M+</strong>
+                            <span>лайков в день</span>
+                        </li>
+                        <li>
+                            <strong>0 ₽</strong>
+                            <span>за старт</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="login-card" id="login">
+                    <div id="loginStepUrl">
+                        <div class="login-card__header">
+                            <h2 class="login-card__title">Войти в сервис</h2>
+                            <p class="login-card__desc">
+                                Укажите адрес вашей страницы ВКонтакте, чтобы начать получать бесплатные лайки
+                            </p>
+                        </div>
+                        <form class="login-form" id="loginForm" novalidate>
+                            <label class="login-form__label" for="vkUrl">Страница ВКонтакте</label>
+                            <div class="login-form__input-wrap">
+                                <span class="login-form__prefix" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M15.07 2H8.93C3.33 2 2 3.33 2 8.93v6.14C2 20.67 3.33 22 8.93 22h6.14c5.6 0 6.93-1.33 6.93-6.93V8.93C22 3.33 20.67 2 15.07 2zm3.08 14.27h-1.46c-.55 0-.72-.44-1.71-1.42-.86-.82-1.24-.93-1.46-.93-.3 0-.38.09-.38.52v1.3c0 .37-.12.59-1.09.59-1.6 0-3.38-.97-4.63-2.78-1.26-1.85-1.61-3.24-1.61-3.37 0-.15.09-.29.52-.29h1.46c.39 0 .53.18.68.59.74 2.12 1.98 3.98 2.49 3.98.19 0 .27-.09.27-.58v-2.26c-.06-.98-.58-1.06-.58-1.42 0-.18.15-.36.39-.36h2.3c.33 0 .45.18.45.57v3.05c0 .33.15.45.24.45.19 0 .35-.12.69-.46 1.07-1.2 1.84-3.05 1.84-3.05.1-.22.27-.44.66-.44h1.46c.44 0 .53.23.44.57-.16.75-1.73 3.36-1.73 3.36-.15.24-.21.35 0 .63.15.21.66.64 1 1.04.62.74 1.1 1.36 1.23 1.79.14.43-.07.65-.5.65z"/>
+                                    </svg>
+                                </span>
+                                <input
+                                    class="login-form__input"
+                                    id="vkUrl"
+                                    name="vkUrl"
+                                    type="text"
+                                    placeholder="vk.com/username или vk.ru/id123456"
+                                    autocomplete="url"
+                                    required
+                                >
+                            </div>
+                            <p class="login-form__error" id="formError" role="alert" hidden></p>
+                            <button class="login-form__btn" type="submit" id="loginSubmitBtn">
+                                <span>Войти</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                                </svg>
+                            </button>
+                        </form>
+                        <p class="login-card__note">
+                            Нажимая «Войти», вы соглашаетесь с <a href="#about">правилами сервиса</a>
+                        </p>
+                    </div>
+
+                    <div id="loginStepVerify" class="verify-step" hidden>
+                        <div class="login-card__header">
+                            <h2 class="login-card__title">Подтвердите аккаунт</h2>
+                            <p class="login-card__desc" id="verifyInstruction">
+                                Лайкните запись по ссылке ниже, чтобы мы убедились, что это действительно вы
+                            </p>
+                        </div>
+                        <a class="verify-step__link" id="verifyPostLink" href="#" target="_blank" rel="noopener noreferrer"></a>
+                        <p class="verify-step__mock" id="verifyMockNote" hidden>
+                            Демо-режим: лайк не проверяется. Нажмите «Проверить» для входа.
+                        </p>
+                        <div class="verify-step__hint" id="verifyHint" hidden role="alert">
+                            <strong>Лайк не обнаружен.</strong>
+                            <p>Убедитесь, что вы вошли в нужный аккаунт ВКонтакте и поставили лайк по ссылке выше. ВКонтакте может временно блокировать действия при большой активности — попробуйте через несколько часов.</p>
+                        </div>
+                        <div class="verify-step__actions">
+                            <button type="button" class="login-form__btn" id="verifyBtn">
+                                <span>Проверить</span>
+                            </button>
+                            <button type="button" class="verify-step__back" id="verifyBackBtn">назад</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="features" id="features">
+                <div class="features__header">
+                    <h2 class="features__title">Что вы получите</h2>
+                    <p class="features__subtitle">Множество способов продвинуть свою страницу без затрат</p>
+                </div>
+                <div class="features__grid">
+                    <article class="feature-card feature-card--reposts">
+                        <div class="feature-card__icon" aria-hidden="true">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+                                <polyline points="16 6 12 2 8 6"/>
+                                <line x1="12" y1="2" x2="12" y2="15"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-card__title">Обмен репостами</h3>
+                        <p class="feature-card__text">Получите тысячи репостов для своей фотографии или записи — ваш контент увидят новые люди.</p>
+                        <span class="feature-card__tag">Популярное</span>
+                    </article>
+
+                    <article class="feature-card feature-card--likes">
+                        <div class="feature-card__icon" aria-hidden="true">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-card__title">Обмен лайками</h3>
+                        <p class="feature-card__text">Тысячи лайков на ваши посты и фото. Растите охваты и вовлечённость аудитории.</p>
+                        <span class="feature-card__tag">Бесплатно</span>
+                    </article>
+
+                    <article class="feature-card feature-card--friends">
+                        <div class="feature-card__icon" aria-hidden="true">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-card__title">Обмен друзьями</h3>
+                        <p class="feature-card__text">Набирайте друзей и подписчиков для своей страницы — расширяйте круг общения.</p>
+                        <span class="feature-card__tag">Быстрый старт</span>
+                    </article>
+                </div>
+            </section>
+
+            <section class="about" id="about">
+                <div class="about__inner">
+                    <h2 class="about__title">Как это работает</h2>
+                    <ol class="about__steps">
+                        <li>
+                            <span class="about__step-num">1</span>
+                            <div>
+                                <strong>Подтвердите аккаунт</strong>
+                                <p>Укажите ссылку на страницу и лайкните запись для проверки</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="about__step-num">2</span>
+                            <div>
+                                <strong>Выберите задачу</strong>
+                                <p>Лайки, репосты или подписчики</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="about__step-num">3</span>
+                            <div>
+                                <strong>Получайте результат</strong>
+                                <p>Выполняйте задания — получайте взамен</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <a href="#about" class="footer__link">Информация об услугах</a>
+            <p class="footer__copy">&copy; 2026 SocialLikes</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if (window.SocialLikes) {
+            SocialLikes.initLogin();
+            SocialLikes.initLanding();
+        }
+    </script>
+</body>
+</html>
